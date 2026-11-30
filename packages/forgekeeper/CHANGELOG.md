@@ -1,5 +1,80 @@
 # Changelog
 
+## [3.3.1](https://github.com/ddieulivol/opencode-plugins/compare/opencode-forgekeeper-6.1.1...opencode-forgekeeper-3.3.1) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **forgekeeper:** Use target: "none" to clear session targets. Forgekeeper no longer derives session titles or PR/MR status from the checkout or title references.
+* **forgekeeper:** Inbox commands now take update IDs instead of list positions. New checkouts start with monitoring off unless enabled or configured for automation. Set delivery.reviews to summary to retain automatic review summaries.
+* **forgekeeper:** Forgekeeper requires @opencode/plugin 2.3.0 or later.
+* **forgekeeper:** Review notifications no longer resume the session or ask the agent to address feedback. They go to the inbox only, by default. The `resumeSession` option is removed, and saved values have no effect. Set `reviewFeedbackDelivery` to `"passive"` or `"summary"` to post updates to the session.
+* **forgekeeper:** Nothing stored under opencode-forge-session-title carries over. Sessions return to branch-based naming until their targets are set again, each PR/MR records a new review baseline, and RPC callers need the opencode-forgekeeper ID.
+
+### Features
+
+* **forgekeeper:** adapt UI terminology to GitHub (PR) vs GitLab (MR) ([#226](https://github.com/ddieulivol/opencode-plugins/issues/226)) ([1019082](https://github.com/ddieulivol/opencode-plugins/commit/10190823eef81cb68c5fc2ea95f04834e31a534f))
+* **forgekeeper:** add session cleanup for merged PRs/MRs and closed issues ([#219](https://github.com/ddieulivol/opencode-plugins/issues/219)) ([81de6ec](https://github.com/ddieulivol/opencode-plugins/commit/81de6ecda9520faa01a60e43af7c4589b3c37ffb))
+* **forgekeeper:** announce when a reviewer requests changes ([#206](https://github.com/ddieulivol/opencode-plugins/issues/206)) ([8b5d54a](https://github.com/ddieulivol/opencode-plugins/commit/8b5d54ab5f3cf5c281e0c8a546e1bf4671fff752))
+* **forgekeeper:** detach session targets without a model call ([6332aba](https://github.com/ddieulivol/opencode-plugins/commit/6332aba716bdc3a08efd718e40ec17bbd91277ce))
+* **forgekeeper:** flag outdated GitLab MR issues ([#207](https://github.com/ddieulivol/opencode-plugins/issues/207)) ([a4a845e](https://github.com/ddieulivol/opencode-plugins/commit/a4a845ed3009dc42d30985e281359879ddae0bc1))
+* **forgekeeper:** investigate failed jobs in the owning session ([#141](https://github.com/ddieulivol/opencode-plugins/issues/141)) ([909daf1](https://github.com/ddieulivol/opencode-plugins/commit/909daf122c00f0adc719f71ecfaa45ac2551395e))
+* **forgekeeper:** make feedback monitoring opt-in and track unread updates ([b48ce9d](https://github.com/ddieulivol/opencode-plugins/commit/b48ce9d58a233cbc2e5e993595f8ecefc4d16555))
+* **forgekeeper:** monitor GitHub PR feedback and Copilot reviews ([c556f6a](https://github.com/ddieulivol/opencode-plugins/commit/c556f6a1166d2724b01b9879da3bd7ad852ab742))
+* **forgekeeper:** monitor reviews and MR changes in a feedback inbox ([#123](https://github.com/ddieulivol/opencode-plugins/issues/123)) ([a3adebb](https://github.com/ddieulivol/opencode-plugins/commit/a3adebbd42396cab15f89bfaf31691467a0ed19f))
+* **forgekeeper:** notify on reviewer approvals and support restricted follow-ups ([3b439e6](https://github.com/ddieulivol/opencode-plugins/commit/3b439e6373df47ed42f08fbcc9f0ff4b5bd9a2b0))
+* **forgekeeper:** notify review sessions about review and re-review requests ([#131](https://github.com/ddieulivol/opencode-plugins/issues/131)) ([6dbd154](https://github.com/ddieulivol/opencode-plugins/commit/6dbd15412568c76a64e87388640599ebd6afa35a))
+* **forgekeeper:** prepare fixes for feedback from authorized reviewers ([#127](https://github.com/ddieulivol/opencode-plugins/issues/127)) ([27843ff](https://github.com/ddieulivol/opencode-plugins/commit/27843ff8df568535231c56b6d3d2fe591f286b6f))
+* **forgekeeper:** rename opencode-forge-session to opencode-forgekeeper ([#88](https://github.com/ddieulivol/opencode-plugins/issues/88)) ([d81f678](https://github.com/ddieulivol/opencode-plugins/commit/d81f6781caf9eaebdf08fa6bf49a9df9528688fa))
+* **forgekeeper:** reopen a session's tab when it gets a review notification ([#112](https://github.com/ddieulivol/opencode-plugins/issues/112)) ([3ef8a4b](https://github.com/ddieulivol/opencode-plugins/commit/3ef8a4bcc901cc51359803c8325765249c87c4fb))
+* **forgekeeper:** run automation on PRs/MRs from selected authors ([#156](https://github.com/ddieulivol/opencode-plugins/issues/156)) ([0797f37](https://github.com/ddieulivol/opencode-plugins/commit/0797f370a2d02a5cb2c5f18378da7d07cfb4e949))
+* **forgekeeper:** run review automation in a worktree when the checkout is elsewhere ([#158](https://github.com/ddieulivol/opencode-plugins/issues/158)) ([3e195d5](https://github.com/ddieulivol/opencode-plugins/commit/3e195d55e99c26616511a728d0c40e8ed884d0cb))
+* **forgekeeper:** show compact inbox emoji badge in status bar ([#220](https://github.com/ddieulivol/opencode-plugins/issues/220)) ([640b84b](https://github.com/ddieulivol/opencode-plugins/commit/640b84b773e56ce03a6ffaadb0f3fcc2e7afb644))
+* **forgekeeper:** show GitLab approval progress and what an MR waits on ([#205](https://github.com/ddieulivol/opencode-plugins/issues/205)) ([511438c](https://github.com/ddieulivol/opencode-plugins/commit/511438c54e5c6dc3b9f137767b4e65a6a406dd3d))
+* **forgekeeper:** style the review status dialog ([3b49cb2](https://github.com/ddieulivol/opencode-plugins/commit/3b49cb2f985ad74fa7153bb865425fb266a3637e))
+* **forgekeeper:** support OpenCode Desktop and web clients ([40e97ef](https://github.com/ddieulivol/opencode-plugins/commit/40e97ef2569ab6a87efa38b5e6a6c1ebb4da807d))
+* **forgekeeper:** use OpenCode 2.2 session target instructions ([#105](https://github.com/ddieulivol/opencode-plugins/issues/105)) ([a4e3e82](https://github.com/ddieulivol/opencode-plugins/commit/a4e3e822ffbfb2853fc2353149ca8b8252700f57))
+* **forgekeeper:** use opencode-forgekeeper as the server and RPC ID ([#90](https://github.com/ddieulivol/opencode-plugins/issues/90)) ([5bd183c](https://github.com/ddieulivol/opencode-plugins/commit/5bd183c0d29a877481e6c7ab1bc00c96e235fa38))
+* **forgekeeper:** warn when a tracked GitHub issue stays open after merge ([5a1a468](https://github.com/ddieulivol/opencode-plugins/commit/5a1a4685ff94b32ac4be2fbdefc80a3fda9b8002))
+* **terminal-progress:** add Ghostty terminal detection ([4e6c499](https://github.com/ddieulivol/opencode-plugins/commit/4e6c499b1e8fd9d5ae74096d1564a24c0ee34555))
+
+
+### Bug Fixes
+
+* **forge-session-title:** update repository URL to monorepo ([1d2ef1d](https://github.com/ddieulivol/opencode-plugins/commit/1d2ef1df11373d14797b6bfa002fbdff48197078))
+* **forgekeeper:** avoid an extra first request and cache miss in new sessions ([#132](https://github.com/ddieulivol/opencode-plugins/issues/132)) ([997aaba](https://github.com/ddieulivol/opencode-plugins/commit/997aabada7faa26a1db8f6e50a2d204a244b801a))
+* **forgekeeper:** build isolated summary requests on OpenCode 2.3 ([91fbc3a](https://github.com/ddieulivol/opencode-plugins/commit/91fbc3a3a8c9fcf6417c59539a7368eff061d030))
+* **forgekeeper:** check linked issue project capabilities ([eecc770](https://github.com/ddieulivol/opencode-plugins/commit/eecc770f4104dfb381741e3483eec656d5b9e041))
+* **forgekeeper:** compact Desktop status and show pending reviewers ([bb5fc5e](https://github.com/ddieulivol/opencode-plugins/commit/bb5fc5ee43294a12f97fb80e3165a9ba69335b80))
+* **forgekeeper:** count only a session's own updates in its footer ([#129](https://github.com/ddieulivol/opencode-plugins/issues/129)) ([61f27e7](https://github.com/ddieulivol/opencode-plugins/commit/61f27e7dda7077d8f26178e8cc581844b29065fd))
+* **forgekeeper:** deliver linked-session notices immediately after pre-flight ([6ff9a46](https://github.com/ddieulivol/opencode-plugins/commit/6ff9a46fd3d28cfaedf90c11efa0dc13a878bd2d))
+* **forgekeeper:** exclude cancelled and superseded check failures ([2d93e0a](https://github.com/ddieulivol/opencode-plugins/commit/2d93e0ae2baa62b8cea19088f85ad80b337f2a5d))
+* **forgekeeper:** inherit session targets in forked sessions ([#153](https://github.com/ddieulivol/opencode-plugins/issues/153)) ([b97be12](https://github.com/ddieulivol/opencode-plugins/commit/b97be1263f642c71942243ea767038b334206e6e))
+* **forgekeeper:** keep single-line uncommitted changes inline ([ea6b68f](https://github.com/ddieulivol/opencode-plugins/commit/ea6b68ff9d7f76815ff3e160d2cbdde5103a216c))
+* **forgekeeper:** open links once and clarify CI check counts ([#100](https://github.com/ddieulivol/opencode-plugins/issues/100)) ([3524e3d](https://github.com/ddieulivol/opencode-plugins/commit/3524e3d07367bb1dfaca431087106aa98eff04d6))
+* **forgekeeper:** rebuild summary steps after a linked-note call ([#140](https://github.com/ddieulivol/opencode-plugins/issues/140)) ([de0db62](https://github.com/ddieulivol/opencode-plugins/commit/de0db62f8233d08ee6c95de56befb1b3be60aa9a))
+* **forgekeeper:** report invalid entries in model group and allowedModels errors ([f5e96d8](https://github.com/ddieulivol/opencode-plugins/commit/f5e96d89db6f6f69f1765f87818fa4eadb8a6574))
+* **forgekeeper:** require explicit session targets ([#209](https://github.com/ddieulivol/opencode-plugins/issues/209)) ([e702397](https://github.com/ddieulivol/opencode-plugins/commit/e702397a3821503058accc5d303b40e25cec49a5))
+* **forgekeeper:** return linked session reports to their owner ([ca5a6ec](https://github.com/ddieulivol/opencode-plugins/commit/ca5a6ecfd6dc44a51c67a56dbdf96db0f0f60ad4))
+* **forgekeeper:** scope feedback inbox to active session ([5b57bd4](https://github.com/ddieulivol/opencode-plugins/commit/5b57bd4a79c0003389a181659452e08ca1f79347))
+* **forgekeeper:** show a failed review feedback send only for its session ([#120](https://github.com/ddieulivol/opencode-plugins/issues/120)) ([c934da5](https://github.com/ddieulivol/opencode-plugins/commit/c934da54c5927ce7c72c7f955fb062abfe5e88ff))
+* **forgekeeper:** show unavailable status only for established targets ([54ecb9b](https://github.com/ddieulivol/opencode-plugins/commit/54ecb9b4c919837c26572ecdfc50a09d091b25fd))
+* **forgekeeper:** target existing work the agent reviews or triages ([44d8885](https://github.com/ddieulivol/opencode-plugins/commit/44d88858891909b01f9fbbd8ffbd5e5cc4847e08))
+* **forgekeeper:** use the upstream branch when no push branch resolves ([#138](https://github.com/ddieulivol/opencode-plugins/issues/138)) ([bfe0845](https://github.com/ddieulivol/opencode-plugins/commit/bfe0845c62ebd3ffebacfa09fa1851d1a6f5d68e))
+* **homeassistant:** update repository URL to monorepo ([e0bd582](https://github.com/ddieulivol/opencode-plugins/commit/e0bd582263126b4211dd17595475d40eaf270f02))
+* **plugins:** make published documentation links accessible on npm ([2a8f2c2](https://github.com/ddieulivol/opencode-plugins/commit/2a8f2c24cd15f4d849ef96e473cce87a2f57d19d))
+* **terminal-progress:** update repository URL to monorepo ([6d72ed2](https://github.com/ddieulivol/opencode-plugins/commit/6d72ed2572f051feb3ec6e9c253239f845785635))
+
+
+### Performance Improvements
+
+* **forgekeeper:** index recent session activity for feedback discovery ([568a8d1](https://github.com/ddieulivol/opencode-plugins/commit/568a8d1e41aa640422cd6de1d0aa5fc17daa9a68))
+
+
+### Documentation
+
+* **forgekeeper:** showcase Desktop status and conflict panels ([05fd752](https://github.com/ddieulivol/opencode-plugins/commit/05fd7529f43f20dffff92325c14eec73bd6bffbd))
+
 ## [6.1.1](https://github.com/pedropombeiro/opencode-plugins/compare/opencode-forgekeeper-6.1.0...opencode-forgekeeper-6.1.1) (2026-11-27)
 
 
