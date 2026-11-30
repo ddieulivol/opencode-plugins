@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.0.0](https://github.com/ddieulivol/opencode-plugins/compare/opencode-terminal-progress-1.1.0...opencode-terminal-progress-1.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **terminal-progress:** Requires OpenCode 2 and loads through `cli.json`. OpenCode 1 users should install the `v1` dist-tag.
+
+### Features
+
+* initialize opencode plugins monorepo ([1dba332](https://github.com/ddieulivol/opencode-plugins/commit/1dba33204db3f3fb0166ceff175dcff9f2f86f35))
+* **terminal-progress:** add Ghostty terminal detection ([4e6c499](https://github.com/ddieulivol/opencode-plugins/commit/4e6c499b1e8fd9d5ae74096d1564a24c0ee34555))
+* **terminal-progress:** add kitty support (0.47+) ([3a410b8](https://github.com/ddieulivol/opencode-plugins/commit/3a410b86f31e2407e2b6cca7a2aacbc7df262a4e))
+* **terminal-progress:** port to the OpenCode 2 CLI plugin API ([ddd6de1](https://github.com/ddieulivol/opencode-plugins/commit/ddd6de190793d437abbc45708a7483974ce1de61))
+
+
+### Bug Fixes
+
+* clear stale waiting state in terminal plugins ([#44](https://github.com/ddieulivol/opencode-plugins/issues/44)) ([8b968db](https://github.com/ddieulivol/opencode-plugins/commit/8b968db066f6d3e99891ee60dca5bf62c05adde2))
+* **docs:** point OpenCode 1 users to the opencode-v1 dist-tag ([dcaacb7](https://github.com/ddieulivol/opencode-plugins/commit/dcaacb780dc151fbbfaaf3452a680afe956d58f1))
+* **forge-session-title:** update repository URL to monorepo ([1d2ef1d](https://github.com/ddieulivol/opencode-plugins/commit/1d2ef1df11373d14797b6bfa002fbdff48197078))
+* **homeassistant:** update repository URL to monorepo ([e0bd582](https://github.com/ddieulivol/opencode-plugins/commit/e0bd582263126b4211dd17595475d40eaf270f02))
+* **terminal-progress:** only report sessions shown in this terminal ([76b6e38](https://github.com/ddieulivol/opencode-plugins/commit/76b6e3847b59035524e730518686185eddbd29a3))
+* **terminal-progress:** update repository URL to monorepo ([6d72ed2](https://github.com/ddieulivol/opencode-plugins/commit/6d72ed2572f051feb3ec6e9c253239f845785635))
+
 ## [1.1.0](https://github.com/pedropombeiro/opencode-plugins/compare/opencode-terminal-progress-1.0.2...opencode-terminal-progress-1.1.0) (2026-10-10)
 
 
