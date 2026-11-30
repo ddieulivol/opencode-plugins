@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.0.0](https://github.com/ddieulivol/opencode-plugins/compare/opencode-homeassistant-1.1.0...opencode-homeassistant-1.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **homeassistant:** Requires OpenCode 2. Configuration no longer reloads while OpenCode runs, and log entries only appear in the debug log. OpenCode 1 users should install the `v1` dist-tag.
+* **homeassistant:** requires @opencode-ai/plugin >=1.15.11 for the awaited dispose hook
+
+### Features
+
+* **homeassistant:** answer questions from Home Assistant ([76c3e8e](https://github.com/ddieulivol/opencode-plugins/commit/76c3e8e4a5883cece6adc8772e128b730ac8932a))
+* **homeassistant:** emit busy state on permission.replied ([1513300](https://github.com/ddieulivol/opencode-plugins/commit/151330069a6f260d2cd42a2df3183e436d3e2bc8))
+* **homeassistant:** port to the OpenCode 2 plugin API ([c1ab19b](https://github.com/ddieulivol/opencode-plugins/commit/c1ab19b0d541689eec2c383da0954c92306371c4))
+* initialize opencode plugins monorepo ([1dba332](https://github.com/ddieulivol/opencode-plugins/commit/1dba33204db3f3fb0166ceff175dcff9f2f86f35))
+* support OpenCode 2.2 and remove forge-session-title ([#103](https://github.com/ddieulivol/opencode-plugins/issues/103)) ([d8c0a86](https://github.com/ddieulivol/opencode-plugins/commit/d8c0a867b4044164d5a11e007d8f61f515bb2dcd))
+* **terminal-progress:** add Ghostty terminal detection ([4e6c499](https://github.com/ddieulivol/opencode-plugins/commit/4e6c499b1e8fd9d5ae74096d1564a24c0ee34555))
+
+
+### Bug Fixes
+
+* **docs:** point OpenCode 1 users to the opencode-v1 dist-tag ([dcaacb7](https://github.com/ddieulivol/opencode-plugins/commit/dcaacb780dc151fbbfaaf3452a680afe956d58f1))
+* **forge-session-title:** update repository URL to monorepo ([1d2ef1d](https://github.com/ddieulivol/opencode-plugins/commit/1d2ef1df11373d14797b6bfa002fbdff48197078))
+* **homeassistant:** document one notification per pending request ([#63](https://github.com/ddieulivol/opencode-plugins/issues/63)) ([99cdd6d](https://github.com/ddieulivol/opencode-plugins/commit/99cdd6da3dc46cbf821be3a329653f84da3541b8))
+* **homeassistant:** explain why an entity read failed ([#58](https://github.com/ddieulivol/opencode-plugins/issues/58)) ([f0d19eb](https://github.com/ddieulivol/opencode-plugins/commit/f0d19eb264b2469a2b147a877195a2ad5db6d65c))
+* **homeassistant:** flush webhooks on dispose ([f71fd78](https://github.com/ddieulivol/opencode-plugins/commit/f71fd78558fe863801f83765311fafb3f4486bc5))
+* **homeassistant:** handle reply IDs and question states ([bf5154a](https://github.com/ddieulivol/opencode-plugins/commit/bf5154a3f5dd1271fa01f4c4ccf4ee570fbf2d33))
+* **homeassistant:** name the missing token variable ([#56](https://github.com/ddieulivol/opencode-plugins/issues/56)) ([9e559f3](https://github.com/ddieulivol/opencode-plugins/commit/9e559f320b6ae5e246834b4d088ad84ed1a7a2ec))
+* **homeassistant:** only handle sessions in the plugin's location ([7b5c02b](https://github.com/ddieulivol/opencode-plugins/commit/7b5c02b77c71f40f281cfe07f8a9ff56c3dfe6c1))
+* **homeassistant:** preserve requests after idle ([4fb7aeb](https://github.com/ddieulivol/opencode-plugins/commit/4fb7aeb958dd1e4c7bdbc1008dd26847102a7c23))
+* **homeassistant:** preserve waiting sessions during stale sweep ([2c11424](https://github.com/ddieulivol/opencode-plugins/commit/2c11424bb79b2e096a07573a78d9103114cdadef))
+* **homeassistant:** report webhook delivery failures ([#60](https://github.com/ddieulivol/opencode-plugins/issues/60)) ([ec59fec](https://github.com/ddieulivol/opencode-plugins/commit/ec59fec1f6285cda5d168c01829583ba1cfa2bf0))
+* **homeassistant:** send question webhook once the request ID exists ([#52](https://github.com/ddieulivol/opencode-plugins/issues/52)) ([b9c3fda](https://github.com/ddieulivol/opencode-plugins/commit/b9c3fdac2f3989ec5b0b8e50793c05cc7f88bdbf))
+* **homeassistant:** surface question reply failures and trace the reply lifecycle ([#54](https://github.com/ddieulivol/opencode-plugins/issues/54)) ([5594e6a](https://github.com/ddieulivol/opencode-plugins/commit/5594e6a320425157ed0c63c93680d4c7872a6a43))
+* **homeassistant:** sweep stale sessions periodically ([efd33b6](https://github.com/ddieulivol/opencode-plugins/commit/efd33b6ce4cc3b77cc59bedf1c2aef43646371aa))
+* **homeassistant:** update repository URL to monorepo ([e0bd582](https://github.com/ddieulivol/opencode-plugins/commit/e0bd582263126b4211dd17595475d40eaf270f02))
+* **homeassistant:** use shared agent state tracker ([6393ed1](https://github.com/ddieulivol/opencode-plugins/commit/6393ed1f2e562c6d32175ca9b6e8dcbfbb4a113b))
+* **terminal-progress:** update repository URL to monorepo ([6d72ed2](https://github.com/ddieulivol/opencode-plugins/commit/6d72ed2572f051feb3ec6e9c253239f845785635))
+
 ## [1.1.0](https://github.com/pedropombeiro/opencode-plugins/compare/opencode-homeassistant-1.0.2...opencode-homeassistant-1.1.0) (2026-10-27)
 
 
